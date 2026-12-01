@@ -398,13 +398,16 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  PasswordResetToken: 'PasswordResetToken',
   AuthSession: 'AuthSession',
   Organization: 'Organization',
   OrganizationMember: 'OrganizationMember',
   KnowledgeBase: 'KnowledgeBase',
   Document: 'Document',
   DocumentVersion: 'DocumentVersion',
-  IngestionJob: 'IngestionJob'
+  IngestionJob: 'IngestionJob',
+  ShadowIndexCandidate: 'ShadowIndexCandidate',
+  ShadowIndexSelection: 'ShadowIndexSelection'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "authSession" | "organization" | "organizationMember" | "knowledgeBase" | "document" | "documentVersion" | "ingestionJob"
+    modelProps: "user" | "passwordResetToken" | "authSession" | "organization" | "organizationMember" | "knowledgeBase" | "document" | "documentVersion" | "ingestionJob" | "shadowIndexCandidate" | "shadowIndexSelection"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -487,6 +490,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    PasswordResetToken: {
+      payload: Prisma.$PasswordResetTokenPayload<ExtArgs>
+      fields: Prisma.PasswordResetTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PasswordResetTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PasswordResetTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.PasswordResetTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PasswordResetTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        findMany: {
+          args: Prisma.PasswordResetTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>[]
+        }
+        create: {
+          args: Prisma.PasswordResetTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        createMany: {
+          args: Prisma.PasswordResetTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PasswordResetTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        update: {
+          args: Prisma.PasswordResetTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.PasswordResetTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PasswordResetTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PasswordResetTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.PasswordResetTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePasswordResetToken>
+        }
+        groupBy: {
+          args: Prisma.PasswordResetTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PasswordResetTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PasswordResetTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PasswordResetTokenCountAggregateOutputType> | number
         }
       }
     }
@@ -952,6 +1021,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ShadowIndexCandidate: {
+      payload: Prisma.$ShadowIndexCandidatePayload<ExtArgs>
+      fields: Prisma.ShadowIndexCandidateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShadowIndexCandidateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShadowIndexCandidateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload>
+        }
+        findFirst: {
+          args: Prisma.ShadowIndexCandidateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShadowIndexCandidateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload>
+        }
+        findMany: {
+          args: Prisma.ShadowIndexCandidateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload>[]
+        }
+        create: {
+          args: Prisma.ShadowIndexCandidateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload>
+        }
+        createMany: {
+          args: Prisma.ShadowIndexCandidateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ShadowIndexCandidateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload>
+        }
+        update: {
+          args: Prisma.ShadowIndexCandidateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload>
+        }
+        deleteMany: {
+          args: Prisma.ShadowIndexCandidateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShadowIndexCandidateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ShadowIndexCandidateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexCandidatePayload>
+        }
+        aggregate: {
+          args: Prisma.ShadowIndexCandidateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShadowIndexCandidate>
+        }
+        groupBy: {
+          args: Prisma.ShadowIndexCandidateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShadowIndexCandidateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShadowIndexCandidateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShadowIndexCandidateCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShadowIndexSelection: {
+      payload: Prisma.$ShadowIndexSelectionPayload<ExtArgs>
+      fields: Prisma.ShadowIndexSelectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShadowIndexSelectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShadowIndexSelectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload>
+        }
+        findFirst: {
+          args: Prisma.ShadowIndexSelectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShadowIndexSelectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload>
+        }
+        findMany: {
+          args: Prisma.ShadowIndexSelectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload>[]
+        }
+        create: {
+          args: Prisma.ShadowIndexSelectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload>
+        }
+        createMany: {
+          args: Prisma.ShadowIndexSelectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ShadowIndexSelectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload>
+        }
+        update: {
+          args: Prisma.ShadowIndexSelectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShadowIndexSelectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShadowIndexSelectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ShadowIndexSelectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShadowIndexSelectionPayload>
+        }
+        aggregate: {
+          args: Prisma.ShadowIndexSelectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShadowIndexSelection>
+        }
+        groupBy: {
+          args: Prisma.ShadowIndexSelectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShadowIndexSelectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShadowIndexSelectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShadowIndexSelectionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1002,6 +1203,18 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  consumedAt: 'consumedAt'
+} as const
+
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
 export const AuthSessionScalarFieldEnum = {
@@ -1094,6 +1307,37 @@ export const IngestionJobScalarFieldEnum = {
 export type IngestionJobScalarFieldEnum = (typeof IngestionJobScalarFieldEnum)[keyof typeof IngestionJobScalarFieldEnum]
 
 
+export const ShadowIndexCandidateScalarFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest',
+  organizationId: 'organizationId',
+  knowledgeBaseId: 'knowledgeBaseId',
+  documentId: 'documentId',
+  jobId: 'jobId',
+  sourceSha256: 'sourceSha256',
+  recordsSha256: 'recordsSha256',
+  passageCount: 'passageCount',
+  modelPinSha256: 'modelPinSha256',
+  attemptTokenSha256: 'attemptTokenSha256',
+  verifiedAttempt: 'verifiedAttempt',
+  verifiedAt: 'verifiedAt',
+  revokedAt: 'revokedAt'
+} as const
+
+export type ShadowIndexCandidateScalarFieldEnum = (typeof ShadowIndexCandidateScalarFieldEnum)[keyof typeof ShadowIndexCandidateScalarFieldEnum]
+
+
+export const ShadowIndexSelectionScalarFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest',
+  revision: 'revision',
+  queryEnabled: 'queryEnabled',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShadowIndexSelectionScalarFieldEnum = (typeof ShadowIndexSelectionScalarFieldEnum)[keyof typeof ShadowIndexSelectionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1110,6 +1354,23 @@ export const UserOrderByRelevanceFieldEnum = {
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const PasswordResetTokenOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash'
+} as const
+
+export type PasswordResetTokenOrderByRelevanceFieldEnum = (typeof PasswordResetTokenOrderByRelevanceFieldEnum)[keyof typeof PasswordResetTokenOrderByRelevanceFieldEnum]
 
 
 export const AuthSessionOrderByRelevanceFieldEnum = {
@@ -1136,14 +1397,6 @@ export const OrganizationMemberOrderByRelevanceFieldEnum = {
 } as const
 
 export type OrganizationMemberOrderByRelevanceFieldEnum = (typeof OrganizationMemberOrderByRelevanceFieldEnum)[keyof typeof OrganizationMemberOrderByRelevanceFieldEnum]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 export const KnowledgeBaseOrderByRelevanceFieldEnum = {
@@ -1185,6 +1438,30 @@ export const IngestionJobOrderByRelevanceFieldEnum = {
 } as const
 
 export type IngestionJobOrderByRelevanceFieldEnum = (typeof IngestionJobOrderByRelevanceFieldEnum)[keyof typeof IngestionJobOrderByRelevanceFieldEnum]
+
+
+export const ShadowIndexCandidateOrderByRelevanceFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest',
+  organizationId: 'organizationId',
+  knowledgeBaseId: 'knowledgeBaseId',
+  documentId: 'documentId',
+  jobId: 'jobId',
+  sourceSha256: 'sourceSha256',
+  recordsSha256: 'recordsSha256',
+  modelPinSha256: 'modelPinSha256',
+  attemptTokenSha256: 'attemptTokenSha256'
+} as const
+
+export type ShadowIndexCandidateOrderByRelevanceFieldEnum = (typeof ShadowIndexCandidateOrderByRelevanceFieldEnum)[keyof typeof ShadowIndexCandidateOrderByRelevanceFieldEnum]
+
+
+export const ShadowIndexSelectionOrderByRelevanceFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest'
+} as const
+
+export type ShadowIndexSelectionOrderByRelevanceFieldEnum = (typeof ShadowIndexSelectionOrderByRelevanceFieldEnum)[keyof typeof ShadowIndexSelectionOrderByRelevanceFieldEnum]
 
 
 
@@ -1407,6 +1684,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  passwordResetToken?: Prisma.PasswordResetTokenOmit
   authSession?: Prisma.AuthSessionOmit
   organization?: Prisma.OrganizationOmit
   organizationMember?: Prisma.OrganizationMemberOmit
@@ -1414,6 +1692,8 @@ export type GlobalOmitConfig = {
   document?: Prisma.DocumentOmit
   documentVersion?: Prisma.DocumentVersionOmit
   ingestionJob?: Prisma.IngestionJobOmit
+  shadowIndexCandidate?: Prisma.ShadowIndexCandidateOmit
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionOmit
 }
 
 /* Types for Logging */

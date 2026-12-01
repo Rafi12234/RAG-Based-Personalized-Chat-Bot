@@ -254,6 +254,8 @@ export type DocumentVersionWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"DocumentVersion"> | Date | string
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
   jobs?: Prisma.IngestionJobListRelationFilter
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateListRelationFilter
+  shadowIndexSelection?: Prisma.XOR<Prisma.ShadowIndexSelectionNullableScalarRelationFilter, Prisma.ShadowIndexSelectionWhereInput> | null
 }
 
 export type DocumentVersionOrderByWithRelationInput = {
@@ -268,6 +270,8 @@ export type DocumentVersionOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   document?: Prisma.DocumentOrderByWithRelationInput
   jobs?: Prisma.IngestionJobOrderByRelationAggregateInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateOrderByRelationAggregateInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionOrderByWithRelationInput
   _relevance?: Prisma.DocumentVersionOrderByRelevanceInput
 }
 
@@ -287,6 +291,8 @@ export type DocumentVersionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"DocumentVersion"> | Date | string
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
   jobs?: Prisma.IngestionJobListRelationFilter
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateListRelationFilter
+  shadowIndexSelection?: Prisma.XOR<Prisma.ShadowIndexSelectionNullableScalarRelationFilter, Prisma.ShadowIndexSelectionWhereInput> | null
 }, "id" | "storageKey" | "documentId_version">
 
 export type DocumentVersionOrderByWithAggregationInput = {
@@ -332,6 +338,8 @@ export type DocumentVersionCreateInput = {
   createdAt?: Date | string
   document: Prisma.DocumentCreateNestedOneWithoutVersionsInput
   jobs?: Prisma.IngestionJobCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionCreateNestedOneWithoutDocumentVersionInput
 }
 
 export type DocumentVersionUncheckedCreateInput = {
@@ -345,6 +353,8 @@ export type DocumentVersionUncheckedCreateInput = {
   status?: $Enums.ProcessingStatus
   createdAt?: Date | string
   jobs?: Prisma.IngestionJobUncheckedCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedCreateNestedOneWithoutDocumentVersionInput
 }
 
 export type DocumentVersionUpdateInput = {
@@ -358,6 +368,8 @@ export type DocumentVersionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   document?: Prisma.DocumentUpdateOneRequiredWithoutVersionsNestedInput
   jobs?: Prisma.IngestionJobUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUpdateOneWithoutDocumentVersionNestedInput
 }
 
 export type DocumentVersionUncheckedUpdateInput = {
@@ -371,6 +383,8 @@ export type DocumentVersionUncheckedUpdateInput = {
   status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobs?: Prisma.IngestionJobUncheckedUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedUpdateOneWithoutDocumentVersionNestedInput
 }
 
 export type DocumentVersionCreateManyInput = {
@@ -556,6 +570,34 @@ export type DocumentVersionUpdateOneRequiredWithoutJobsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DocumentVersionUpdateToOneWithWhereWithoutJobsInput, Prisma.DocumentVersionUpdateWithoutJobsInput>, Prisma.DocumentVersionUncheckedUpdateWithoutJobsInput>
 }
 
+export type DocumentVersionCreateNestedOneWithoutShadowIndexCandidatesInput = {
+  create?: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexCandidatesInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexCandidatesInput>
+  connectOrCreate?: Prisma.DocumentVersionCreateOrConnectWithoutShadowIndexCandidatesInput
+  connect?: Prisma.DocumentVersionWhereUniqueInput
+}
+
+export type DocumentVersionUpdateOneRequiredWithoutShadowIndexCandidatesNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexCandidatesInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexCandidatesInput>
+  connectOrCreate?: Prisma.DocumentVersionCreateOrConnectWithoutShadowIndexCandidatesInput
+  upsert?: Prisma.DocumentVersionUpsertWithoutShadowIndexCandidatesInput
+  connect?: Prisma.DocumentVersionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DocumentVersionUpdateToOneWithWhereWithoutShadowIndexCandidatesInput, Prisma.DocumentVersionUpdateWithoutShadowIndexCandidatesInput>, Prisma.DocumentVersionUncheckedUpdateWithoutShadowIndexCandidatesInput>
+}
+
+export type DocumentVersionCreateNestedOneWithoutShadowIndexSelectionInput = {
+  create?: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexSelectionInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexSelectionInput>
+  connectOrCreate?: Prisma.DocumentVersionCreateOrConnectWithoutShadowIndexSelectionInput
+  connect?: Prisma.DocumentVersionWhereUniqueInput
+}
+
+export type DocumentVersionUpdateOneRequiredWithoutShadowIndexSelectionNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexSelectionInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexSelectionInput>
+  connectOrCreate?: Prisma.DocumentVersionCreateOrConnectWithoutShadowIndexSelectionInput
+  upsert?: Prisma.DocumentVersionUpsertWithoutShadowIndexSelectionInput
+  connect?: Prisma.DocumentVersionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DocumentVersionUpdateToOneWithWhereWithoutShadowIndexSelectionInput, Prisma.DocumentVersionUpdateWithoutShadowIndexSelectionInput>, Prisma.DocumentVersionUncheckedUpdateWithoutShadowIndexSelectionInput>
+}
+
 export type DocumentVersionCreateWithoutDocumentInput = {
   id?: string
   version: number
@@ -566,6 +608,8 @@ export type DocumentVersionCreateWithoutDocumentInput = {
   status?: $Enums.ProcessingStatus
   createdAt?: Date | string
   jobs?: Prisma.IngestionJobCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionCreateNestedOneWithoutDocumentVersionInput
 }
 
 export type DocumentVersionUncheckedCreateWithoutDocumentInput = {
@@ -578,6 +622,8 @@ export type DocumentVersionUncheckedCreateWithoutDocumentInput = {
   status?: $Enums.ProcessingStatus
   createdAt?: Date | string
   jobs?: Prisma.IngestionJobUncheckedCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedCreateNestedOneWithoutDocumentVersionInput
 }
 
 export type DocumentVersionCreateOrConnectWithoutDocumentInput = {
@@ -631,6 +677,8 @@ export type DocumentVersionCreateWithoutJobsInput = {
   status?: $Enums.ProcessingStatus
   createdAt?: Date | string
   document: Prisma.DocumentCreateNestedOneWithoutVersionsInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionCreateNestedOneWithoutDocumentVersionInput
 }
 
 export type DocumentVersionUncheckedCreateWithoutJobsInput = {
@@ -643,6 +691,8 @@ export type DocumentVersionUncheckedCreateWithoutJobsInput = {
   storageKey: string
   status?: $Enums.ProcessingStatus
   createdAt?: Date | string
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedCreateNestedOneWithoutDocumentVersionInput
 }
 
 export type DocumentVersionCreateOrConnectWithoutJobsInput = {
@@ -671,6 +721,8 @@ export type DocumentVersionUpdateWithoutJobsInput = {
   status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   document?: Prisma.DocumentUpdateOneRequiredWithoutVersionsNestedInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUpdateOneWithoutDocumentVersionNestedInput
 }
 
 export type DocumentVersionUncheckedUpdateWithoutJobsInput = {
@@ -683,6 +735,152 @@ export type DocumentVersionUncheckedUpdateWithoutJobsInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedUpdateOneWithoutDocumentVersionNestedInput
+}
+
+export type DocumentVersionCreateWithoutShadowIndexCandidatesInput = {
+  id?: string
+  version: number
+  filename: string
+  mimeType: string
+  sizeBytes: bigint | number
+  storageKey: string
+  status?: $Enums.ProcessingStatus
+  createdAt?: Date | string
+  document: Prisma.DocumentCreateNestedOneWithoutVersionsInput
+  jobs?: Prisma.IngestionJobCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionCreateNestedOneWithoutDocumentVersionInput
+}
+
+export type DocumentVersionUncheckedCreateWithoutShadowIndexCandidatesInput = {
+  id?: string
+  documentId: string
+  version: number
+  filename: string
+  mimeType: string
+  sizeBytes: bigint | number
+  storageKey: string
+  status?: $Enums.ProcessingStatus
+  createdAt?: Date | string
+  jobs?: Prisma.IngestionJobUncheckedCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedCreateNestedOneWithoutDocumentVersionInput
+}
+
+export type DocumentVersionCreateOrConnectWithoutShadowIndexCandidatesInput = {
+  where: Prisma.DocumentVersionWhereUniqueInput
+  create: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexCandidatesInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexCandidatesInput>
+}
+
+export type DocumentVersionUpsertWithoutShadowIndexCandidatesInput = {
+  update: Prisma.XOR<Prisma.DocumentVersionUpdateWithoutShadowIndexCandidatesInput, Prisma.DocumentVersionUncheckedUpdateWithoutShadowIndexCandidatesInput>
+  create: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexCandidatesInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexCandidatesInput>
+  where?: Prisma.DocumentVersionWhereInput
+}
+
+export type DocumentVersionUpdateToOneWithWhereWithoutShadowIndexCandidatesInput = {
+  where?: Prisma.DocumentVersionWhereInput
+  data: Prisma.XOR<Prisma.DocumentVersionUpdateWithoutShadowIndexCandidatesInput, Prisma.DocumentVersionUncheckedUpdateWithoutShadowIndexCandidatesInput>
+}
+
+export type DocumentVersionUpdateWithoutShadowIndexCandidatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  document?: Prisma.DocumentUpdateOneRequiredWithoutVersionsNestedInput
+  jobs?: Prisma.IngestionJobUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUpdateOneWithoutDocumentVersionNestedInput
+}
+
+export type DocumentVersionUncheckedUpdateWithoutShadowIndexCandidatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobs?: Prisma.IngestionJobUncheckedUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedUpdateOneWithoutDocumentVersionNestedInput
+}
+
+export type DocumentVersionCreateWithoutShadowIndexSelectionInput = {
+  id?: string
+  version: number
+  filename: string
+  mimeType: string
+  sizeBytes: bigint | number
+  storageKey: string
+  status?: $Enums.ProcessingStatus
+  createdAt?: Date | string
+  document: Prisma.DocumentCreateNestedOneWithoutVersionsInput
+  jobs?: Prisma.IngestionJobCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateCreateNestedManyWithoutDocumentVersionInput
+}
+
+export type DocumentVersionUncheckedCreateWithoutShadowIndexSelectionInput = {
+  id?: string
+  documentId: string
+  version: number
+  filename: string
+  mimeType: string
+  sizeBytes: bigint | number
+  storageKey: string
+  status?: $Enums.ProcessingStatus
+  createdAt?: Date | string
+  jobs?: Prisma.IngestionJobUncheckedCreateNestedManyWithoutDocumentVersionInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedCreateNestedManyWithoutDocumentVersionInput
+}
+
+export type DocumentVersionCreateOrConnectWithoutShadowIndexSelectionInput = {
+  where: Prisma.DocumentVersionWhereUniqueInput
+  create: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexSelectionInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexSelectionInput>
+}
+
+export type DocumentVersionUpsertWithoutShadowIndexSelectionInput = {
+  update: Prisma.XOR<Prisma.DocumentVersionUpdateWithoutShadowIndexSelectionInput, Prisma.DocumentVersionUncheckedUpdateWithoutShadowIndexSelectionInput>
+  create: Prisma.XOR<Prisma.DocumentVersionCreateWithoutShadowIndexSelectionInput, Prisma.DocumentVersionUncheckedCreateWithoutShadowIndexSelectionInput>
+  where?: Prisma.DocumentVersionWhereInput
+}
+
+export type DocumentVersionUpdateToOneWithWhereWithoutShadowIndexSelectionInput = {
+  where?: Prisma.DocumentVersionWhereInput
+  data: Prisma.XOR<Prisma.DocumentVersionUpdateWithoutShadowIndexSelectionInput, Prisma.DocumentVersionUncheckedUpdateWithoutShadowIndexSelectionInput>
+}
+
+export type DocumentVersionUpdateWithoutShadowIndexSelectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  document?: Prisma.DocumentUpdateOneRequiredWithoutVersionsNestedInput
+  jobs?: Prisma.IngestionJobUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUpdateManyWithoutDocumentVersionNestedInput
+}
+
+export type DocumentVersionUncheckedUpdateWithoutShadowIndexSelectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobs?: Prisma.IngestionJobUncheckedUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedUpdateManyWithoutDocumentVersionNestedInput
 }
 
 export type DocumentVersionCreateManyDocumentInput = {
@@ -706,6 +904,8 @@ export type DocumentVersionUpdateWithoutDocumentInput = {
   status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobs?: Prisma.IngestionJobUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUpdateOneWithoutDocumentVersionNestedInput
 }
 
 export type DocumentVersionUncheckedUpdateWithoutDocumentInput = {
@@ -718,6 +918,8 @@ export type DocumentVersionUncheckedUpdateWithoutDocumentInput = {
   status?: Prisma.EnumProcessingStatusFieldUpdateOperationsInput | $Enums.ProcessingStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobs?: Prisma.IngestionJobUncheckedUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexCandidates?: Prisma.ShadowIndexCandidateUncheckedUpdateManyWithoutDocumentVersionNestedInput
+  shadowIndexSelection?: Prisma.ShadowIndexSelectionUncheckedUpdateOneWithoutDocumentVersionNestedInput
 }
 
 export type DocumentVersionUncheckedUpdateManyWithoutDocumentInput = {
@@ -738,10 +940,12 @@ export type DocumentVersionUncheckedUpdateManyWithoutDocumentInput = {
 
 export type DocumentVersionCountOutputType = {
   jobs: number
+  shadowIndexCandidates: number
 }
 
 export type DocumentVersionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   jobs?: boolean | DocumentVersionCountOutputTypeCountJobsArgs
+  shadowIndexCandidates?: boolean | DocumentVersionCountOutputTypeCountShadowIndexCandidatesArgs
 }
 
 /**
@@ -761,6 +965,13 @@ export type DocumentVersionCountOutputTypeCountJobsArgs<ExtArgs extends runtime.
   where?: Prisma.IngestionJobWhereInput
 }
 
+/**
+ * DocumentVersionCountOutputType without action
+ */
+export type DocumentVersionCountOutputTypeCountShadowIndexCandidatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShadowIndexCandidateWhereInput
+}
+
 
 export type DocumentVersionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -774,6 +985,8 @@ export type DocumentVersionSelect<ExtArgs extends runtime.Types.Extensions.Inter
   createdAt?: boolean
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
   jobs?: boolean | Prisma.DocumentVersion$jobsArgs<ExtArgs>
+  shadowIndexCandidates?: boolean | Prisma.DocumentVersion$shadowIndexCandidatesArgs<ExtArgs>
+  shadowIndexSelection?: boolean | Prisma.DocumentVersion$shadowIndexSelectionArgs<ExtArgs>
   _count?: boolean | Prisma.DocumentVersionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["documentVersion"]>
 
@@ -795,6 +1008,8 @@ export type DocumentVersionOmit<ExtArgs extends runtime.Types.Extensions.Interna
 export type DocumentVersionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
   jobs?: boolean | Prisma.DocumentVersion$jobsArgs<ExtArgs>
+  shadowIndexCandidates?: boolean | Prisma.DocumentVersion$shadowIndexCandidatesArgs<ExtArgs>
+  shadowIndexSelection?: boolean | Prisma.DocumentVersion$shadowIndexSelectionArgs<ExtArgs>
   _count?: boolean | Prisma.DocumentVersionCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -803,6 +1018,8 @@ export type $DocumentVersionPayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     document: Prisma.$DocumentPayload<ExtArgs>
     jobs: Prisma.$IngestionJobPayload<ExtArgs>[]
+    shadowIndexCandidates: Prisma.$ShadowIndexCandidatePayload<ExtArgs>[]
+    shadowIndexSelection: Prisma.$ShadowIndexSelectionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1156,6 +1373,8 @@ export interface Prisma__DocumentVersionClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   document<T extends Prisma.DocumentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DocumentDefaultArgs<ExtArgs>>): Prisma.Prisma__DocumentClient<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   jobs<T extends Prisma.DocumentVersion$jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DocumentVersion$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IngestionJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shadowIndexCandidates<T extends Prisma.DocumentVersion$shadowIndexCandidatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DocumentVersion$shadowIndexCandidatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShadowIndexCandidatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shadowIndexSelection<T extends Prisma.DocumentVersion$shadowIndexSelectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DocumentVersion$shadowIndexSelectionArgs<ExtArgs>>): Prisma.Prisma__ShadowIndexSelectionClient<runtime.Types.Result.GetResult<Prisma.$ShadowIndexSelectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1563,6 +1782,49 @@ export type DocumentVersion$jobsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.IngestionJobScalarFieldEnum | Prisma.IngestionJobScalarFieldEnum[]
+}
+
+/**
+ * DocumentVersion.shadowIndexCandidates
+ */
+export type DocumentVersion$shadowIndexCandidatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShadowIndexCandidate
+   */
+  select?: Prisma.ShadowIndexCandidateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShadowIndexCandidate
+   */
+  omit?: Prisma.ShadowIndexCandidateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShadowIndexCandidateInclude<ExtArgs> | null
+  where?: Prisma.ShadowIndexCandidateWhereInput
+  orderBy?: Prisma.ShadowIndexCandidateOrderByWithRelationInput | Prisma.ShadowIndexCandidateOrderByWithRelationInput[]
+  cursor?: Prisma.ShadowIndexCandidateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShadowIndexCandidateScalarFieldEnum | Prisma.ShadowIndexCandidateScalarFieldEnum[]
+}
+
+/**
+ * DocumentVersion.shadowIndexSelection
+ */
+export type DocumentVersion$shadowIndexSelectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShadowIndexSelection
+   */
+  select?: Prisma.ShadowIndexSelectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShadowIndexSelection
+   */
+  omit?: Prisma.ShadowIndexSelectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShadowIndexSelectionInclude<ExtArgs> | null
+  where?: Prisma.ShadowIndexSelectionWhereInput
 }
 
 /**

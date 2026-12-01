@@ -52,13 +52,16 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  PasswordResetToken: 'PasswordResetToken',
   AuthSession: 'AuthSession',
   Organization: 'Organization',
   OrganizationMember: 'OrganizationMember',
   KnowledgeBase: 'KnowledgeBase',
   Document: 'Document',
   DocumentVersion: 'DocumentVersion',
-  IngestionJob: 'IngestionJob'
+  IngestionJob: 'IngestionJob',
+  ShadowIndexCandidate: 'ShadowIndexCandidate',
+  ShadowIndexSelection: 'ShadowIndexSelection'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,6 +91,18 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  consumedAt: 'consumedAt'
+} as const
+
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
 export const AuthSessionScalarFieldEnum = {
@@ -180,6 +195,37 @@ export const IngestionJobScalarFieldEnum = {
 export type IngestionJobScalarFieldEnum = (typeof IngestionJobScalarFieldEnum)[keyof typeof IngestionJobScalarFieldEnum]
 
 
+export const ShadowIndexCandidateScalarFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest',
+  organizationId: 'organizationId',
+  knowledgeBaseId: 'knowledgeBaseId',
+  documentId: 'documentId',
+  jobId: 'jobId',
+  sourceSha256: 'sourceSha256',
+  recordsSha256: 'recordsSha256',
+  passageCount: 'passageCount',
+  modelPinSha256: 'modelPinSha256',
+  attemptTokenSha256: 'attemptTokenSha256',
+  verifiedAttempt: 'verifiedAttempt',
+  verifiedAt: 'verifiedAt',
+  revokedAt: 'revokedAt'
+} as const
+
+export type ShadowIndexCandidateScalarFieldEnum = (typeof ShadowIndexCandidateScalarFieldEnum)[keyof typeof ShadowIndexCandidateScalarFieldEnum]
+
+
+export const ShadowIndexSelectionScalarFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest',
+  revision: 'revision',
+  queryEnabled: 'queryEnabled',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShadowIndexSelectionScalarFieldEnum = (typeof ShadowIndexSelectionScalarFieldEnum)[keyof typeof ShadowIndexSelectionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -196,6 +242,23 @@ export const UserOrderByRelevanceFieldEnum = {
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const PasswordResetTokenOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash'
+} as const
+
+export type PasswordResetTokenOrderByRelevanceFieldEnum = (typeof PasswordResetTokenOrderByRelevanceFieldEnum)[keyof typeof PasswordResetTokenOrderByRelevanceFieldEnum]
 
 
 export const AuthSessionOrderByRelevanceFieldEnum = {
@@ -222,14 +285,6 @@ export const OrganizationMemberOrderByRelevanceFieldEnum = {
 } as const
 
 export type OrganizationMemberOrderByRelevanceFieldEnum = (typeof OrganizationMemberOrderByRelevanceFieldEnum)[keyof typeof OrganizationMemberOrderByRelevanceFieldEnum]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 export const KnowledgeBaseOrderByRelevanceFieldEnum = {
@@ -271,4 +326,28 @@ export const IngestionJobOrderByRelevanceFieldEnum = {
 } as const
 
 export type IngestionJobOrderByRelevanceFieldEnum = (typeof IngestionJobOrderByRelevanceFieldEnum)[keyof typeof IngestionJobOrderByRelevanceFieldEnum]
+
+
+export const ShadowIndexCandidateOrderByRelevanceFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest',
+  organizationId: 'organizationId',
+  knowledgeBaseId: 'knowledgeBaseId',
+  documentId: 'documentId',
+  jobId: 'jobId',
+  sourceSha256: 'sourceSha256',
+  recordsSha256: 'recordsSha256',
+  modelPinSha256: 'modelPinSha256',
+  attemptTokenSha256: 'attemptTokenSha256'
+} as const
+
+export type ShadowIndexCandidateOrderByRelevanceFieldEnum = (typeof ShadowIndexCandidateOrderByRelevanceFieldEnum)[keyof typeof ShadowIndexCandidateOrderByRelevanceFieldEnum]
+
+
+export const ShadowIndexSelectionOrderByRelevanceFieldEnum = {
+  documentVersionId: 'documentVersionId',
+  generationDigest: 'generationDigest'
+} as const
+
+export type ShadowIndexSelectionOrderByRelevanceFieldEnum = (typeof ShadowIndexSelectionOrderByRelevanceFieldEnum)[keyof typeof ShadowIndexSelectionOrderByRelevanceFieldEnum]
 

@@ -23,6 +23,11 @@ export * from './enums.js';
  */
 export type User = Prisma.UserModel
 /**
+ * Model PasswordResetToken
+ * 
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
  * Model AuthSession
  * 
  */
@@ -57,3 +62,13 @@ export type DocumentVersion = Prisma.DocumentVersionModel
  * 
  */
 export type IngestionJob = Prisma.IngestionJobModel
+/**
+ * Model ShadowIndexCandidate
+ * 
+ */
+export type ShadowIndexCandidate = Prisma.ShadowIndexCandidateModel
+/**
+ * Model ShadowIndexSelection
+ * 
+ */
+export type ShadowIndexSelection = Prisma.ShadowIndexSelectionModel
